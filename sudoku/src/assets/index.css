@@ -1,0 +1,47 @@
+/* =========================
+   CSS RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   VARIABLES GLOBALES
+========================= */
+
+:root {
+  --color-primary: #2563eb;
+  --color-background: #f3f4f6;
+  --color-text: #1f2937;
+  --color-error: #dc2626;
+
+  --font-main: Arial, sans-serif;
+}
+
+/* =========================
+   CONFIGURACIÓN GENERAL
+========================= */
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+/* =========================
+   ELEMENTOS GENERALES
+========================= */
+
+button,
+input {
+  font: inherit;
+}
