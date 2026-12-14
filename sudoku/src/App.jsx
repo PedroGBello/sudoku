@@ -3,11 +3,21 @@ import Board from "./components/Board";
 import "./assets/App.css";
 import Button from "./components/Button";
 import { generarTablero } from "../logic/sudokuLogic";
+import Select from "./components/Select";
 
 function App() {
+  const [dificultad, setDificultad] = useState("facil");
+  function cambiarDificultad(nuevaDificultad) {
+    setDificultad(nuevaDificultad);
+
+    const nuevoTablero = generarTablero(nuevaDificultad);
+
+    setTableroInicial(nuevoTablero);
+    setTablero(nuevoTablero.map((fila) => fila.slice()));
+  }
   const [tableroInicial, setTableroInicial] = useState(() => {
-    const nuevo = generarTablero();
-    console.log(nuevo);
+    const nuevo = generarTablero(dificultad);
+
     return nuevo;
   });
   const [tablero, setTablero] = useState(() =>
@@ -31,10 +41,15 @@ function App() {
 
   // Genera una partida completamente nueva
   function nuevoJuego() {
-    const nuevoTablero = generarTablero();
+    const nuevoTablero = generarTablero(dificultad);
 
     setTableroInicial(nuevoTablero);
-    setTablero(nuevoTablero.map((fila) => [...fila]));
+
+    const copia = nuevoTablero.map((fila) => {
+      return fila.slice();
+    });
+
+    setTablero(copia);
   }
 
   return (
@@ -58,15 +73,7 @@ function App() {
             children="Nuevo Sudoku"
             onClick={nuevoJuego}
           />
-          <select className="difficulty-select" name="ifficulty-select">
-            <option value="facil" selected>
-              Facil
-            </option>
-            <option value="medio" selected>
-              Medio
-            </option>
-            <option value="dificil">Dificil</option>
-          </select>
+          <Select tableroDificultad={cambiarDificultad}></Select>
         </section>
       </section>
     </div>

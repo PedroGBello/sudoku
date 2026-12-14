@@ -77,19 +77,19 @@ export function generarTablero(dificultad = "facil") {
 
   switch (dificultad) {
     case "facil":
-      cantidad = 30;
+      cantidad = 25;
       break;
 
     case "medio":
-      cantidad = 45;
+      cantidad = 35;
       break;
 
     case "dificil":
-      cantidad = 60;
+      cantidad = 50;
       break;
 
     default:
-      cantidad = 30;
+      cantidad = 25;
   }
 
   let eliminadas = 0;

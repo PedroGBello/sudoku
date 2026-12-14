@@ -53,7 +53,14 @@ function Cell({
       onChange={(e) => {
         const valorIngresado = e.target.value;
         if (/^[1-9]?$/.test(valorIngresado)) {
-          if (
+          actualizarCasilla(fila, columna, valorIngresado);
+        }
+      }}
+      disabled={esOriginal}
+    />
+  );
+}
+/*if (
             validarFila(tablero, fila, columna, parseInt(valorIngresado)) &&
             validaColumna(
               tablero,
@@ -71,11 +78,5 @@ function Cell({
           }
         } else {
           alert("Por favor, ingrese un número del 1 al 9.");
-        }
-      }}
-      disabled={esOriginal}
-    />
-  );
-}
-
+        }*/
 export default Cell;
