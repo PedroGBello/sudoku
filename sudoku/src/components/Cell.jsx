@@ -1,7 +1,7 @@
 import {
-  validarFila,
-  validaColumna,
-  validarBloque,
+  //validarFila,
+  //validaColumna,
+  //validarBloque,
   esMedio,
 } from "../../logic/sudokuLogic";
 
@@ -11,7 +11,7 @@ function Cell({
   columna,
   actualizarCasilla,
   esOriginal,
-  tablero,
+  //tablero,
   par,
 }) {
   let clases = "cell";

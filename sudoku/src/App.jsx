@@ -4,7 +4,8 @@ import "./assets/App.css";
 import Button from "./components/Button";
 import { generarTablero } from "../logic/sudokuLogic";
 import Select from "./components/Select";
-
+import generarHTML_Pdf from "../logic/generatorPDF";
+import PrintableBoard from "./components/PrintableBoard";
 function App() {
   const [dificultad, setDificultad] = useState("facil");
   function cambiarDificultad(nuevaDificultad) {
@@ -51,7 +52,6 @@ function App() {
 
     setTablero(copia);
   }
-
   return (
     <div>
       <h1>Sudoku</h1>
@@ -62,20 +62,30 @@ function App() {
           tableroInicial={tableroInicial}
           actualizarCasilla={actualizarCasilla}
         />
+
         <section className="buttons-container">
           <Button
             className="button"
             children="Reiniciar"
             onClick={reiniciarJuego}
           />
+
           <Button
             className="button"
             children="Nuevo Sudoku"
             onClick={nuevoJuego}
           />
-          <Select tableroDificultad={cambiarDificultad}></Select>
+
+          <Select tableroDificultad={cambiarDificultad} />
+
+          <button onClick={() => generarHTML_Pdf("generadorpdf")}>
+            Generar PDF
+          </button>
         </section>
       </section>
+      <div className="printableBoardContainer">
+        <PrintableBoard tablero={tableroInicial} dificultad={dificultad} />
+      </div>
     </div>
   );
 }

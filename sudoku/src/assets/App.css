@@ -98,3 +98,88 @@
 .MInf {
   border-bottom: 4px solid black;
 }
+
+.printableBoardContainer {
+  display: none;
+}
+#generadorpdf {
+  width: 180mm;
+  min-height: 240mm;
+  padding: 10mm;
+  box-sizing: border-box;
+  background-color: white;
+  color: black;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  font-family: Arial, sans-serif;
+}
+
+#generadorpdf h1 {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+.print-difficulty {
+  font-size: 16px;
+  margin-bottom: 25px;
+  text-transform: capitalize;
+}
+
+.print-board {
+  width: 450px;
+  height: 450px;
+  display: flex;
+  flex-direction: column;
+  border: 3px solid black;
+  box-sizing: border-box;
+}
+
+.print-row {
+  display: flex;
+  flex: 1;
+}
+
+.print-cell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  box-sizing: border-box;
+  border-right: 1px solid black;
+  border-bottom: 1px solid black;
+
+  font-size: 25px;
+  font-weight: 500;
+  color: black;
+  background: white;
+}
+
+/* Separaciones de los bloques 3x3 */
+.print-cell:nth-child(3),
+.print-cell:nth-child(6) {
+  border-right: 3px solid black;
+}
+
+.print-row:nth-child(3) .print-cell,
+.print-row:nth-child(6) .print-cell {
+  border-bottom: 3px solid black;
+}
+
+.print-cell:last-child {
+  border-right: none;
+}
+
+.print-row:last-child .print-cell {
+  border-bottom: none;
+}
+
+.print-footer {
+  align-self: flex-start;
+  margin-top: 35px;
+  font-size: 16px;
+}
